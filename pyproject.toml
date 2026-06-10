@@ -1,0 +1,31 @@
+[project]
+name = "ci-publish-test-py"
+version = "0.1.0"
+description = "Throwaway package for testing the GitHub Actions -> PyPI publish cycle"
+authors = [{ name = "polrize" }]
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.9"
+keywords = ["ci", "publish", "test", "throwaway"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Build Tools",
+]
+
+[project.urls]
+Repository = "https://github.com/polrize/ci-publish-test-py"
+
+[tool.poetry]
+packages = [{ include = "ci_publish_test_py" }]
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.4.2"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[build-system]
+requires = ["poetry-core>=1.8.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
